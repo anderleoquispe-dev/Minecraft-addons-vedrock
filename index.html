@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft Addons</title>
+<style>
+body {
+  background:#101820;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+h1 {color:#62d66b}
+.panel {
+  background:#202d38;
+  padding:22px;
+  border-radius:15px;
+  margin-top:25px;
+}
+button {
+  background:#35a853;
+  color:white;
+  border:0;
+  padding:15px;
+  border-radius:10px;
+  font-size:17px;
+  margin:10px;
+}
+input {max-width:100%;margin:20px}
+#status {color:#80e58b}
+</style>
+</head>
+<body>
+<h1>🐉 Minecraft Addons</h1>
+<p>Tu instalador de complementos Bedrock</p>
+
+<div class="panel">
+<h2>📦 Importar addon</h2>
+<p>Selecciona un archivo .mcpack o .mcaddon</p>
+
+<input type="file" id="file"
+accept=".mcpack,.mcaddon">
+
+<p id="status">Esperando archivo...</p>
+
+<button onclick="shareFile()">Abrir / Compartir addon</button>
+</div>
+
+<script>
+let selectedFile = null;
+
+document.getElementById("file").onchange = function() {
+  selectedFile = this.files[0];
+  document.getElementById("status").textContent =
+    selectedFile ? "Seleccionado: " + selectedFile.name :
+    "Esperando archivo...";
+};
+
+async function shareFile() {
